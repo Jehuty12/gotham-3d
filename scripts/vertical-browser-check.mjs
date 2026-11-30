@@ -32,7 +32,7 @@ export async function checkVertical({evaluate,stats,press,pause,click,screenshot
   for(let i=0;i<45 && await evaluate('Boolean(__testLiving.vertical.player.physics.motion)');i++)await pause(150);
   assert.ok((await stats()).position[1]>8);await screenshot('vertical-city-ladder-roof');
   await evaluate(`(()=>{const v=__testLiving.vertical,e=v.underground.entry;v.player.physics.teleport(__testLiving.camera.position.clone().set(e.x,1.99,e.z+2));__testLiving.camera.lookAt(e.x,.8,e.z)})()`);
-  await pause(250);await press('KeyE','e',69);await pause(450);assert.equal((await stats()).zone,'underground');
+  await pause(250);await press('KeyE','e',69);await pause(450);await waitZone('underground');assert.equal((await stats()).zone,'underground');
   assert.equal(await evaluate('__testLiving.city.group.visible'),false);
   assert.match(await evaluate(`document.querySelector('#coordinates').textContent`),/▼/);
   await screenshot('vertical-city-underground');

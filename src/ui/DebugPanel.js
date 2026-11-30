@@ -13,7 +13,7 @@ export class DebugPanel {
     this.element.dataset.stats = JSON.stringify(s);
     if (this.element.hidden) return;
     this.element.textContent = [
-      `PLAYTEST & RELEASE CANDIDATE ${s.gameVersion} / ${s.quality}`,
+      `THIRD PERSON & LIVING CHARACTERS ${s.gameVersion} / ${s.quality}`,
       `CPU update ${(s.updateMs??0).toFixed(2)} · render ${(s.renderMs??0).toFixed(2)} · streaming ${(s.streamingMs??0).toFixed(2)} ms`,
       `CONTENT ${(s.contentUpdateMs??0).toFixed(3)} · MISSION ${(s.missionUpdateMs??0).toFixed(3)} · HUD ${(s.hudUpdateMs??0).toFixed(3)} ms`,
       `MARKERS ${(s.markersUpdateMs??0).toFixed(3)} · MAP ${(s.mapUpdateMs??0).toFixed(3)} ms`,
@@ -60,6 +60,11 @@ export class DebugPanel {
       `Archives ${s.collectibles??0}/20 · secrets ${s.secrets??0}/10 · events ${s.activeWorldEvents??'—'}`,
       `MISSION ${s.contentObjective??'—'}`,
       `Checkpoint ${s.contentCheckpoint??0} · route ${s.routeVariant??'—'} · props ${s.contentProps??0}`,
+      `CHARACTER ${s.characterModel??'-'} / ${s.characterAnimation??'-'} / ${s.characterClip??'-'}`,
+      `LOD ${s.characterLOD??'-'} / grounded ${s.characterGrounded} / speed ${(s.characterSpeed??0).toFixed(1)} / facing ${(s.characterFacing??0).toFixed(2)}`,
+      `Humans ${s.visibleCharacters??0} / skinned ${s.visibleSkinnedMeshes??0} / mixers ${s.characterMixers??0} / skeletons ${s.characterSkeletons??0}`,
+      `CAMERA ${s.cameraMode??'-'} / ${(s.cameraDistance??0).toFixed(2)} m / ${s.cameraShoulder??'-'}`,
+      `Collision ${s.cameraCollisionActive} / tests ${s.cameraObstructionTests??0} / sweeps ${s.cameraSweeps??0}`,
       'F3 pour masquer',
     ].join('\n');
   }

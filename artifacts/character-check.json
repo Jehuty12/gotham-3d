@@ -1,0 +1,132 @@
+{
+  "date": "2026-10-04T08:27:24.284Z",
+  "checks": "passed",
+  "assets": "No GLB present; articulated procedural humanoids",
+  "states": [
+    {
+      "state": "IDLE",
+      "visible": true,
+      "model": "PROCEDURAL_HUMANOID"
+    },
+    {
+      "state": "WALK",
+      "visible": true,
+      "model": "PROCEDURAL_HUMANOID"
+    },
+    {
+      "state": "JOG",
+      "visible": true,
+      "model": "PROCEDURAL_HUMANOID"
+    },
+    {
+      "state": "SPRINT",
+      "visible": true,
+      "model": "PROCEDURAL_HUMANOID"
+    },
+    {
+      "state": "JUMP_START",
+      "visible": true,
+      "model": "PROCEDURAL_HUMANOID"
+    },
+    {
+      "state": "AIRBORNE",
+      "visible": true,
+      "model": "PROCEDURAL_HUMANOID"
+    },
+    {
+      "state": "LAND",
+      "visible": true,
+      "model": "PROCEDURAL_HUMANOID"
+    },
+    {
+      "state": "CROUCH",
+      "visible": true,
+      "model": "PROCEDURAL_HUMANOID"
+    },
+    {
+      "state": "DODGE",
+      "visible": true,
+      "model": "PROCEDURAL_HUMANOID"
+    },
+    {
+      "state": "GRAPPLE_START",
+      "visible": true,
+      "model": "PROCEDURAL_HUMANOID"
+    },
+    {
+      "state": "GRAPPLE_PULL",
+      "visible": true,
+      "model": "PROCEDURAL_HUMANOID"
+    },
+    {
+      "state": "GRAPPLE_RELEASE",
+      "visible": true,
+      "model": "PROCEDURAL_HUMANOID"
+    },
+    {
+      "state": "GLIDE",
+      "visible": true,
+      "model": "PROCEDURAL_HUMANOID"
+    },
+    {
+      "state": "ATTACK_LIGHT",
+      "visible": true,
+      "model": "PROCEDURAL_HUMANOID"
+    },
+    {
+      "state": "HIT_REACT",
+      "visible": true,
+      "model": "PROCEDURAL_HUMANOID"
+    },
+    {
+      "state": "TAKEDOWN",
+      "visible": true,
+      "model": "PROCEDURAL_HUMANOID"
+    },
+    {
+      "state": "ENTER_VEHICLE",
+      "visible": false,
+      "model": "PROCEDURAL_HUMANOID"
+    },
+    {
+      "state": "EXIT_VEHICLE",
+      "visible": true,
+      "model": "PROCEDURAL_HUMANOID"
+    }
+  ],
+  "snapshot": {
+    "cameraMode": "THIRD_PERSON_STANDARD",
+    "cameraDistance": 3.818952736025935,
+    "cameraCollisionActive": false,
+    "cameraShoulder": "RIGHT",
+    "cameraObstructionTests": 20,
+    "cameraSweeps": 2,
+    "cameraPosition": [
+      0.38,
+      1.5,
+      57.8
+    ],
+    "characterModel": "PROCEDURAL_HUMANOID",
+    "characterAnimation": "IDLE",
+    "characterClip": "procedural",
+    "characterLOD": "NEAR",
+    "characterGrounded": true,
+    "characterSpeed": 0,
+    "characterFacing": -3.9478003246636373,
+    "characterVisible": true,
+    "characterAnimationErrors": 0,
+    "visibleCharacters": 8,
+    "characterMixers": 0,
+    "characterSkeletons": 0,
+    "visibleSkinnedMeshes": 0,
+    "characterClips": 0,
+    "characterAssets": 0,
+    "characterFallbacks": 8,
+    "characterCacheErrors": 0,
+    "characterPool": 11,
+    "characterMixersAllocated": 0,
+    "characterObjects": 445,
+    "characterMaterials": 15
+  },
+  "poolCycles": 50
+}

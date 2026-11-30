@@ -1,0 +1,148 @@
+{
+  "logVersion": 1,
+  "session": {
+    "id": "089de0ef-7447-4cd5-ae2d-2a2c432faf78",
+    "version": "0.10.1",
+    "startedAt": "2026-10-03T20:08:43.535Z",
+    "durationSeconds": 2.1327000000000003,
+    "elapsedSeconds": 3.1824000000000017,
+    "quality": "AUTO",
+    "mode": "VIGILANTE",
+    "storyReached": 1,
+    "storyCompleted": 0,
+    "ended": false
+  },
+  "player": {
+    "deaths": 0,
+    "respawns": 0,
+    "footDistance": 0,
+    "vehicleDistance": 0,
+    "grapples": 0,
+    "glides": 0,
+    "fastTravels": 0
+  },
+  "combat": {
+    "encounters": 0,
+    "damageReceived": 0,
+    "takedowns": 0,
+    "neutralized": 0
+  },
+  "traversal": {
+    "grappleCancels": 0,
+    "largeFalls": 0,
+    "vehicleRecoveries": 0,
+    "stuckRecoveries": 0
+  },
+  "markers": {
+    "firstGrapple": null,
+    "firstCombat": null,
+    "firstVehicle": null,
+    "mission2": null,
+    "finalMission": null
+  },
+  "activeMission": "story-1",
+  "missions": [
+    {
+      "id": "story-1",
+      "starts": 1,
+      "completions": 0,
+      "abandons": 0,
+      "retries": 0,
+      "checkpointRetries": 0,
+      "deaths": 0,
+      "durationSeconds": 2.1327000000000003
+    }
+  ],
+  "events": [
+    {
+      "time": 0,
+      "type": "session-start",
+      "mission": null,
+      "value": 0,
+      "checkpoint": 0
+    },
+    {
+      "time": 0,
+      "type": "mission-start",
+      "mission": "story-1",
+      "value": 0,
+      "checkpoint": 0
+    }
+  ],
+  "issues": [
+    {
+      "time": 1.133,
+      "type": "BUG",
+      "severity": "MINOR",
+      "description": "Contrôle automatisé : exemple de signalement, pas un bug observé.",
+      "context": {
+        "version": "0.10.1",
+        "position": [
+          0,
+          1.75,
+          54
+        ],
+        "camera": [
+          0.09,
+          -0.09,
+          0.01
+        ],
+        "mission": "story-1",
+        "checkpoint": 0,
+        "district": "Docks",
+        "mode": "VIGILANTE",
+        "fps": 59.235856067039016,
+        "drawCalls": 519,
+        "runtime": "PAUSED",
+        "domain": "exterior",
+        "player": {
+          "state": "grounded",
+          "health": 100,
+          "dead": false,
+          "grounded": true
+        },
+        "vehicle": {
+          "state": "PARKED",
+          "driving": false,
+          "position": [
+            -7,
+            0,
+            32
+          ],
+          "integrity": 100,
+          "speed": 0,
+          "stuck": false
+        }
+      },
+      "recentEvents": [
+        {
+          "time": 0,
+          "type": "session-start",
+          "mission": null,
+          "value": 0,
+          "checkpoint": 0
+        },
+        {
+          "time": 0,
+          "type": "mission-start",
+          "mission": "story-1",
+          "value": 0,
+          "checkpoint": 0
+        }
+      ]
+    }
+  ],
+  "questionnaire": {
+    "ratings": {
+      "movement": 4,
+      "difficulty": 3
+    },
+    "comments": {
+      "favorite": "",
+      "frustrating": "",
+      "bug": "",
+      "general": "Questionnaire automatisé de validation."
+    }
+  },
+  "summary": "Session : 0.0 min actives\nCampagne atteinte : Mission 1/7 (0 terminées)\nMorts : 0\nRetries : 0\nVehicle recoveries : 0\nStuck recoveries : 0\nGrapple cancels : 0\nProblèmes signalés : 1"
+}

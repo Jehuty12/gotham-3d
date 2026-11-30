@@ -1,3 +1,4 @@
+import { checkCharacters } from './character-browser-check.mjs';
 ﻿// Requires a running Vite/preview server and Chrome started with --remote-debugging-port=9222.
 // No browser automation dependency is installed; this uses the native Chrome DevTools protocol.
 import assert from 'node:assert/strict';
@@ -202,6 +203,7 @@ try {
   await press('F3', 'F3', 114); await pause(350);
   assert.match(await evaluate(`document.querySelector('#debug-panel').textContent`), /FPS/);
   await screenshot(`vehicles-${mode}-debug`);
+  await checkCharacters({send,evaluate,stats,pause,click,key,press,screenshot,production,target});
   assert.deepEqual(errors, []);
   assert.deepEqual(warnings, []);
   const report = { mode, target, gpu, benchmark, drivingBenchmark, errors, warnings, checks: 'passed', date: new Date().toISOString() };

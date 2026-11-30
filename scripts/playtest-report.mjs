@@ -1,0 +1,15 @@
+import { readFile, stat } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+import { parseReport, RATINGS, SEVERITIES, MAX_REPORT_BYTES } from '../src/telemetry/PlaytestTelemetry.js';
+
+export function aggregateReports(reports) {
+  const sessions=[...new Map(reports.map(r=>[r.session.id,r])).values()],missions=new Map();
+  for(const r of sessions)for(const m of r.missions){const row=missions.get(m.id)??{id:m.id,retries:0,checkpointRetries:0,abandons:0,deaths:0,durationSeconds:0};for(const key of ['retries','checkpointRetries','abandons','deaths','durationSeconds'])row[key]+=m[key];missions.set(m.id,row);}
+  const n=sessions.length,average=f=>n?sessions.reduce((v,r)=>v+f(r),0)/n:0;
+  return {camera:Object.fromEntries(['collisionEvents','forcedCloseEvents','shoulderSwaps'].map(k=>[k,sessions.reduce((n,r)=>n+(r.camera?.[k]??0),0)])),character:Object.fromEntries(['animationStateErrors','fallbackModelUsed'].map(k=>[k,sessions.reduce((n,r)=>n+(r.character?.[k]??0),0)])),sessions:n,averageMinutes:average(r=>r.session.durationSeconds/60),averageMissionReached:average(r=>r.session.storyReached),averageStoryCompleted:average(r=>r.session.storyCompleted),mostRetried:[...missions.values()].sort((a,b)=>(b.retries+b.checkpointRetries)-(a.retries+a.checkpointRetries)),mostAbandoned:[...missions.values()].sort((a,b)=>b.abandons-a.abandons),deathsByMission:Object.fromEntries([...missions.values()].map(m=>[m.id,m.deaths])),deathsFreeRoam:sessions.reduce((sum,r)=>sum+Math.max(0,r.player.deaths-r.missions.reduce((a,m)=>a+m.deaths,0)),0),vehicleRecoveries:sessions.reduce((a,r)=>a+r.traversal.vehicleRecoveries,0),stuckRecoveries:sessions.reduce((a,r)=>a+r.traversal.stuckRecoveries,0),issuesBySeverity:Object.fromEntries(SEVERITIES.map(key=>[key,sessions.reduce((a,r)=>a+r.issues.filter(i=>i.severity===key).length,0)])),questionnaire:Object.fromEntries(RATINGS.map(k=>{const values=sessions.map(r=>r.questionnaire.ratings[k]).filter(Number.isFinite);return [k,{responses:values.length,mean:values.length?values.reduce((a,b)=>a+b,0)/values.length:null}];})),note:'Same session ID is counted once; last supplied export wins. Timings are active gameplay time; difficulty 1=easy, 5=hard, other ratings 1=poor, 5=excellent. Issues are the bounded retained log, not all lifetime issues.'};
+}
+export async function readReports(paths){const reports=[],errors=[];for(const path of paths)try{if((await stat(path)).size>MAX_REPORT_BYTES)throw Error('rapport trop volumineux');const r=parseReport(await readFile(path,'utf8'));if(!r)throw Error('JSON ou schéma de rapport invalide');reports.push(r);}catch(e){errors.push(`${path}: ${e.message}`);}return {reports,errors};}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+  const paths=process.argv.slice(2);if(!paths.length){console.error('Usage: node scripts/playtest-report.mjs rapport1.json [rapport2.json ...]');process.exitCode=1;}
+  else{const {reports,errors}=await readReports(paths);console.log(JSON.stringify({...aggregateReports(reports),errors},null,2));if(errors.length)process.exitCode=1;}
+}

@@ -9,6 +9,7 @@ export const INPUT_BINDINGS = Object.freeze({
   CROUCH:{codes:['ControlLeft','ControlRight'],context:'foot',label:'CTRL · s’accroupir'},
   INTERACT:{codes:['KeyE'],context:'shared',label:'E · examiner, porte, échelle, voiture ou neutralisation discrète'},
   GRAPPLE:{codes:['KeyG','Mouse2'],context:'foot',label:'G / clic droit · grappin (Vigilante)'},
+  CAMERA_SHOULDER_SWAP:{codes:['KeyC'],context:'foot',label:'C \u00b7 changer d\u2019épaule'},
   SCANNER:{codes:['KeyV'],context:'foot',label:'V · scanner (Vigilante)'},
   ATTACK:{codes:['Mouse0'],context:'foot',label:'Clic gauche · frapper (Vigilante)'},
   DODGE:{codes:['AltLeft','AltRight'],context:'foot',label:'ALT + direction · esquiver'},

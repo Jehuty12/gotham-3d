@@ -34,7 +34,7 @@ export class LivingCity {
     this.scene.fog.density = level === 'LOW' ? 0.006 : level === 'MEDIUM' ? 0.0042 : 0.0035;
     this.lights.activeLightCount = profile.lamps; this.lights.haloDistance = profile.haloDistance;
     this.lights.lastPosition.set(Infinity, 0, Infinity);
-    this.performance.updateVisibility(this.camera);
+    this.performance.updateVisibility(this.renderCamera??this.camera);
   }
   update(delta) {
     const p = this.gameplay?.vehicles?.driving ? this.gameplay.vehicles.vehicle.position : this.camera.position;
@@ -63,7 +63,7 @@ export class LivingCity {
     }
     this.visibilityTime += delta;
     if (this.visibilityTime > 0.2) {
-      this.visibilityTime = 0; this.performance.updateVisibility(this.camera);
+      this.visibilityTime = 0; this.performance.updateVisibility(this.renderCamera??this.camera);
       this.trafficLights.update(this.time, p, this.performance.profile.viewDistance);
       this.audio.update(this.time, { rain: this.rain.enabled ? this.rain.intensity : 0, traffic: this.traffic.count / 40,
         district: this.city.districtAt(p.x, p.z).id, trainDistance: p.distanceTo(this.rail.position), siren: this.traffic.eventActive });
@@ -74,7 +74,7 @@ export class LivingCity {
     this.city.resources.materials.pavement.roughness = 0.9 - wet * 0.27;
   }
   snapshot() {
-    return { ...this.runtime?.snapshot(), ...this.vertical?.snapshot(), ...this.gameplay?.snapshot(), triangles: this.performance.triangles ?? 0, fps: this.performance.fps, drawCalls: this.performance.drawCalls, quality: this.performance.requestedLevel??this.performance.level,
+    return { ...this.runtime?.snapshot(), ...this.thirdPerson?.snapshot(), ...this.vertical?.snapshot(), ...this.gameplay?.snapshot(), triangles: this.performance.triangles ?? 0, fps: this.performance.fps, drawCalls: this.performance.drawCalls, quality: this.performance.requestedLevel??this.performance.level,
       seed: this.city.seed, chunks: this.city.chunks.size, totalBuildings: this.city.buildings.length, landmarks: this.city.landmarks.length,
       heading: this.camera.rotation.y,
       position: this.camera.position.toArray(), district: this.city.districtAt(this.camera.position.x, this.camera.position.z).name,

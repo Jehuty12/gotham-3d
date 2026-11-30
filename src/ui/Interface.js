@@ -5,7 +5,7 @@ export function mountInterface() {
 document.querySelector('#app').innerHTML = `
   <div id="viewport" aria-label="Ville 3D à explorer"></div><div class="vignette"></div>
   <header class="topbar">
-    <a class="brand" href="./" aria-label="Les heures effacées, accueil"><span class="brand-mark">L<span>·</span></span><span>LES HEURES EFFACÉES<small>V10 · ${GAME_VERSION} · CITY SEED ${CITY_SEED}</small></span></a>
+    <a class="brand" href="./" aria-label="Les heures effacées, accueil"><span class="brand-mark">L<span>·</span></span><span>LES HEURES EFFACÉES<small>V11 · ${GAME_VERSION} · CITY SEED ${CITY_SEED}</small></span></a>
     <div class="top-right"><span class="live-dot"></span> MONDE PROCÉDURAL <span class="divider"></span> <span>01:27 <span class="moon-icon">◔</span></span></div>
   </header>
   <main id="menu">

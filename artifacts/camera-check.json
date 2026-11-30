@@ -1,0 +1,206 @@
+{
+  "date": "2026-10-04T08:27:23.971Z",
+  "checks": "passed",
+  "results": [
+    {
+      "name": "street",
+      "samples": 72,
+      "min": 2.2047564139200415,
+      "max": 3.8203905829412492,
+      "obstructed": 24,
+      "tests": 22,
+      "mode": "THIRD_PERSON_STANDARD"
+    },
+    {
+      "name": "alley",
+      "samples": 72,
+      "min": 2.20475641282263,
+      "max": 3.818952736026003,
+      "obstructed": 24,
+      "tests": 44,
+      "mode": "THIRD_PERSON_STANDARD"
+    },
+    {
+      "name": "industrial",
+      "samples": 72,
+      "min": 2.20475641282263,
+      "max": 3.8189527360259494,
+      "obstructed": 24,
+      "tests": 152,
+      "mode": "THIRD_PERSON_STANDARD"
+    },
+    {
+      "name": "docks",
+      "samples": 72,
+      "min": 2.20475641282263,
+      "max": 3.8189527360259494,
+      "obstructed": 24,
+      "tests": 48,
+      "mode": "THIRD_PERSON_STANDARD"
+    },
+    {
+      "name": "interior-interior-0",
+      "samples": 72,
+      "min": 1.4231215418603507,
+      "max": 1.8612877287995406,
+      "obstructed": 12,
+      "tests": 43,
+      "mode": "THIRD_PERSON_CLOSE"
+    },
+    {
+      "name": "interior-interior-1",
+      "samples": 72,
+      "min": 1.4231215418603584,
+      "max": 1.8612877287995437,
+      "obstructed": 12,
+      "tests": 43,
+      "mode": "THIRD_PERSON_CLOSE"
+    },
+    {
+      "name": "interior-interior-2",
+      "samples": 72,
+      "min": 1.4231215418603296,
+      "max": 1.8612877287995435,
+      "obstructed": 12,
+      "tests": 43,
+      "mode": "THIRD_PERSON_CLOSE"
+    },
+    {
+      "name": "interior-interior-3",
+      "samples": 72,
+      "min": 1.4231215418603291,
+      "max": 1.8612877287995364,
+      "obstructed": 12,
+      "tests": 43,
+      "mode": "THIRD_PERSON_CLOSE"
+    },
+    {
+      "name": "interior-interior-4",
+      "samples": 72,
+      "min": 1.4231215418603465,
+      "max": 1.8612877287995333,
+      "obstructed": 12,
+      "tests": 43,
+      "mode": "THIRD_PERSON_CLOSE"
+    },
+    {
+      "name": "interior-interior-5",
+      "samples": 72,
+      "min": 1.4231215418603291,
+      "max": 1.8612877287995364,
+      "obstructed": 12,
+      "tests": 43,
+      "mode": "THIRD_PERSON_CLOSE"
+    },
+    {
+      "name": "interior-interior-6",
+      "samples": 72,
+      "min": 1.4231215418603578,
+      "max": 1.8612877287995409,
+      "obstructed": 12,
+      "tests": 43,
+      "mode": "THIRD_PERSON_CLOSE"
+    },
+    {
+      "name": "interior-interior-7",
+      "samples": 72,
+      "min": 1.4231215418603291,
+      "max": 1.8612877287995448,
+      "obstructed": 12,
+      "tests": 43,
+      "mode": "THIRD_PERSON_CLOSE"
+    },
+    {
+      "name": "underground-Station abandonnée",
+      "samples": 72,
+      "min": 1.7647393357787957,
+      "max": 1.9376274151652628,
+      "obstructed": 0,
+      "tests": 20,
+      "mode": "THIRD_PERSON_CLOSE"
+    },
+    {
+      "name": "underground-Tunnel industriel",
+      "samples": 72,
+      "min": 1.7647393357788075,
+      "max": 1.9376274151652644,
+      "obstructed": 0,
+      "tests": 20,
+      "mode": "THIRD_PERSON_CLOSE"
+    },
+    {
+      "name": "underground-Collecteur des eaux",
+      "samples": 72,
+      "min": 1.7647393357787957,
+      "max": 1.9376274151652644,
+      "obstructed": 0,
+      "tests": 20,
+      "mode": "THIRD_PERSON_CLOSE"
+    },
+    {
+      "name": "underground-Maintenance",
+      "samples": 72,
+      "min": 1.7647393357787957,
+      "max": 1.9376274151652644,
+      "obstructed": 0,
+      "tests": 20,
+      "mode": "THIRD_PERSON_CLOSE"
+    },
+    {
+      "name": "roof-relay",
+      "samples": 72,
+      "min": 1.3242676341804118,
+      "max": 3.8189527360259494,
+      "obstructed": 24,
+      "tests": 11,
+      "mode": "THIRD_PERSON_STANDARD"
+    },
+    {
+      "name": "roof-court",
+      "samples": 72,
+      "min": 0.24506808262989885,
+      "max": 3.8189527360259494,
+      "obstructed": 28,
+      "tests": 68,
+      "mode": "THIRD_PERSON_STANDARD"
+    },
+    {
+      "name": "roof-meridian",
+      "samples": 72,
+      "min": 2.433561468098561,
+      "max": 3.8189527360259357,
+      "obstructed": 30,
+      "tests": 13,
+      "mode": "THIRD_PERSON_STANDARD"
+    },
+    {
+      "name": "roof-crane",
+      "samples": 72,
+      "min": 2.179943668438569,
+      "max": 3.8189527360259388,
+      "obstructed": 12,
+      "tests": 6,
+      "mode": "THIRD_PERSON_STANDARD"
+    },
+    {
+      "name": "grapple",
+      "samples": 72,
+      "min": 3.6649079265615847,
+      "max": 4.02796474661832,
+      "obstructed": 0,
+      "tests": 2,
+      "mode": "THIRD_PERSON_STANDARD"
+    },
+    {
+      "name": "glide",
+      "samples": 72,
+      "min": 3.8278813923160953,
+      "max": 4.207196216008945,
+      "obstructed": 0,
+      "tests": 2,
+      "mode": "THIRD_PERSON_STANDARD"
+    }
+  ],
+  "vehicle": "PASS",
+  "limitations": "Collider sphere sweeps and deterministic camera orbit fixtures; visual comfort still requires human playtesting."
+}

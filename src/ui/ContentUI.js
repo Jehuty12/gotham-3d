@@ -73,7 +73,7 @@ export class ContentUI {
     this.marker.hidden=true;
     if(playing&&m&&l.runtime.options.settings.missionGuidance==='FULL'){
       const point=c.guidancePoint();this.projected.fromArray(point.position);const d=this.projected.distanceTo(l.camera.position),altitude=this.projected.y-l.camera.position.y,vertical=altitude>4?FR.above:altitude<-4?FR.below:'';
-      const blocked=segmentBlocked(l.city.collisionWorld,l.camera.position,this.projected,l.city.collisionWorld.domain);this.projected.project(l.camera);
+      const blocked=segmentBlocked(l.city.collisionWorld,l.camera.position,this.projected,l.city.collisionWorld.domain);this.projected.project(l.renderCamera??l.camera);
       hud+=`\n${point.entrance?FR.entrance+' · ':''}${Math.round(d)} m ${vertical}${blocked?' · suivre les accès':''}`;
       if(!blocked&&this.projected.z<1&&this.projected.z>-1&&Math.abs(this.projected.x)<.95&&Math.abs(this.projected.y)<.85){this.marker.hidden=false;this.marker.style.left=`${(this.projected.x*.5+.5)*100}%`;this.marker.style.top=`${(-this.projected.y*.5+.5)*100}%`;text(this.marker,`◇ ${Math.round(d)} m ${vertical}`);}
     }
