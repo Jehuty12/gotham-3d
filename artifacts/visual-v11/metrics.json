@@ -1,5 +1,5 @@
 {
-  "date": "2026-10-04T08:36:38.812Z",
+  "date": "2026-11-30T23:15:27.294Z",
   "target": "http://127.0.0.1:5177/",
   "viewport": [
     1440,
@@ -162,8 +162,8 @@
         "rain": 0.45,
         "seed": 1989
       },
-      "drawCalls": 390,
-      "triangles": 533573,
+      "drawCalls": 389,
+      "triangles": 532697,
       "visibleBuildings": 23,
       "props": 64,
       "signs": 2,

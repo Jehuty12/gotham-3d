@@ -1,16 +1,16 @@
 {
-  "date": "2026-10-03T20:12:00.567Z",
+  "date": "2026-11-30T23:03:31.226Z",
   "simulatedMinutes": 60,
   "sessions": 5,
   "reportBytes": [
-    17790,
-    20230,
-    22654,
-    25094,
-    27518
+    18124,
+    20643,
+    23146,
+    25665,
+    28168
   ],
-  "averageBytes": 22657.2,
-  "maxBytes": 27518,
+  "averageBytes": 23149.2,
+  "maxBytes": 28168,
   "limitBytes": 196608,
   "method": "Five deterministic simulated sessions, 100 retained events, one to five issue reports and a partial questionnaire. UTF-8 pretty JSON export size, not real player data."
 }

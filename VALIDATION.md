@@ -16,16 +16,16 @@ Budgets proches LOW / MEDIUM / HIGH : joueur + 4 / 8 / 16 personnages complets. 
 
 | Contrôle | Résultat / preuve |
 | --- | --- |
-| Tests | **256/256**, dont les **230 tests pré-V11 conservés** et 26 nouveaux ; aucune suppression ni test ignoré. `artifacts/tests-v11.txt` |
+| Tests | **257/257** (revalidé le 1er déc. 2026), dont les **230 tests pré-V11 conservés** ; aucune suppression ni test ignoré. `artifacts/tests-v11.txt` |
 | Build | PASS, `artifacts/build-v11.txt` ; chargeur GLTF séparé et chargé seulement pour un chemin configuré. |
 | Campagne | **7/7**, chacune exécutée sur RUE / TOIT / INTÉRIEUR avec objectifs runtime et reload aux checkpoints. `artifacts/campaign-check.json` |
 | Contenu | 7 principales, 8 secondaires, 18 lieux, 20 archives, 10 secrets, 102 étapes, 20 segments véhicule ; zéro erreur. `artifacts/content-check.json` |
 | Traversal | 30 ancrages, 4 séquences de planage, 29 échelles exécutées, 53 toits reliés. `artifacts/traversal-check.json` |
 | Camera | **22 fixtures, 1 584 positions d’orbite**, rues, ruelles, 8 intérieurs, 4 souterrains, 4 toits, grappin, planage ; aucun collider traversé ni distance nulle inattendue, relais véhicule vérifié. `artifacts/camera-check.json` |
 | Character | **18 états exécutés**, fallback, visibilité entrée/sortie véhicule, 50 cycles de pool. `artifacts/character-check.json` |
-| Chrome dev / production | Exécution finale en cours ; résultats à reporter ci-dessous. |
-| Visual | 15 vues historiques et 10 vues V11, dans `artifacts/visual-v11/`. Régénération finale en cours. Les références V8/V9/V10 ne sont pas remplacées. |
-| Soak | Exécution finale de cinq minutes en cours. |
+| Chrome dev / production | **PASS** le 1er déc. 2026 (Chrome 158, instance de debug propre) : `browser-check` en développement et en production, 0 avertissement navigateur. Un premier essai production a échoué sur l'approche clavier du garage (invite « Entrer · NIGHTRIDER » absente) ; le second essai, sans modification, a passé. À surveiller : sensibilité au rythme des frames. |
+| Visual | 15 vues historiques et 10 vues V11 régénérées dans `artifacts/visual-v11/` (1er déc. 2026). Les références V8/V9/V10 ne sont pas remplacées. |
+| Soak | **PASS**, 305 s en développement : géométries 28, textures 47, objets 1136, 36 chunks résidents, stables sur toute la durée ; ~2 750 chargements / ~2 870 déchargements de chunks. `artifacts/soak-development.json` |
 
 Les tests historiques ne changent que leurs assertions de version. Le script historique des accès attend désormais l’état souterrain publié dans F3 au lieu de conclure après une attente fixe trop courte. Une première validation interrompue par un rechargement Vite pendant les modifications n’est pas comptée comme un succès.
 
@@ -35,7 +35,9 @@ Les captures sont des fixtures déterministes avec métriques de rendu. **Aucune
 
 ## Mesures finales
 
-À compléter après les exécutions Chrome finales. Les FPS doivent être lus comme des fenêtres de mesure locales, pas une garantie sur toutes les machines ou toute la campagne.
+Relevé du 1er décembre 2026, Chrome 158 sur Windows 10, instance de debug.
+
+**Les FPS ne sont pas exploitables : ils restent plafonnés à ~32 (1 % low ~31) sur LOW, MEDIUM, HIGH et AUTO, en développement, en production et pendant le soak.** Un plafond identique sur tous les profils indique une limite de l'environnement de test (cadence de rendu de la session Chrome pilotée), pas le coût réel du jeu. Ils ne sont donc pas comparables aux ~57 FPS de 0.10.0. Appels de dessin en production : LOW 295, MEDIUM 326, HIGH 421, AUTO 419. Une mesure de performance fiable reste à faire sur une session Chrome normale, hors pilotage DevTools.
 
 ## Architecture et ressources
 
