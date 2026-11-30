@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-03T20:17:45.558Z",
+  "checks": "passed",
+  "target": "http://127.0.0.1:5177/",
+  "download": "gotham-playtest-2026-10-03T20-17-45-047Z.json",
+  "bytes": 3247,
+  "checksPerformed": [
+    "opt-in menu",
+    "campaign from beginning",
+    "AUTO and tutorials ON",
+    "issue context",
+    "questionnaire",
+    "same session after reload",
+    "OFF freezes collection",
+    "manual JSON download",
+    "replacement confirmation",
+    "dev command isolation"
+  ],
+  "errors": [],
+  "warnings": []
+}

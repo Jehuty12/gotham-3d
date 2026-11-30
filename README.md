@@ -1,4 +1,39 @@
-# Playtest & Release Candidate — V10 / 0.10.0
+# Third Person & Living Characters — 0.11.0
+
+Le jeu à pied utilise désormais une caméra à la troisième personne et un humanoïde articulé visible. **C** change d’épaule. OPTIONS règle distance, hauteur, côté, recentrage et collisions ; CAMERA MOTION = 0 retire les effets décoratifs en conservant le suivi. Dans les intérieurs et souterrains, la caméra se rapproche. NIGHTRIDER conserve sa caméra et masque le joueur à bord.
+
+**Aucun modèle humain GLB n’est livré et aucun téléchargement automatique n’est effectué.** Joueur et PNJ utilisent le fallback humanoïde stylisé : tête, visage, vêtements, bras et jambes articulés. Ses animations procédurales traduisent marche/course, accroupissement, saut/chute/réception, esquive, échelle, grappin, planage, coups et transitions véhicule. Ce ne sont pas des animations capturées ni des assets GLB fictifs.
+
+### Architecture V11
+
+- `PlayerController` / `PlayerPhysics` conservent la simulation et le collider. `PlayerCharacter` suit les pieds et la vitesse sans modifier dégâts, IA ou missions.
+- `ThirdPersonCamera` utilise une caméra de rendu distincte de l’ancrage logique de visée/sauvegarde. `CameraCollision` balaie une sphère conservatrice contre les colliders existants, puis vérifie la position interpolée et les effets caméra. Trois balayages par frame au maximum ; les volumes sont filtrés spatialement.
+- `CharacterFactory` partage quatre géométries et une petite palette de matériaux. Les PNJ fallback sont regroupés dans quatre `InstancedMesh`, indépendamment de leur nombre. Les acteurs réutilisent les identifiants des pools existants.
+- `CharacterAnimator` anime le fallback par pivots interpolés. Pour un futur GLB animé, `CharacterAssetCache` partage géométries/clips/textures, clone les squelettes avec `SkeletonUtils` et crée un `AnimationMixer` par instance. Aucun retargeting automatique ; convention et clips attendus dans [le guide des assets](public/assets/characters/README.md). Un chargement facultatif trop lent ou invalide revient au fallback.
+- `CharacterLOD` limite les personnages complets proches à joueur + **4 / 8 / 16** en LOW / MEDIUM / HIGH. MID anime à **15 / 20 / 30 Hz**, FAR à **5 / 5 / 8 Hz** ; les personnages lointains ou hors domaine sont masqués. AUTO suit le profil effectif sans changer l’identité des PNJ.
+
+La sauvegarde reste **V2**. Le journal playtest passe en **V2** et accepte les exports V1 ; ceux-ci gardent un mode caméra historique `UNSPECIFIED`. Les nouveaux journaux indiquent `THIRD_PERSON` et comptent collisions caméra, rapprochements forcés, changements d’épaule, fallback, erreurs d’animation et annulations de planage. Tout reste local. F3 affiche caméra, animation, budgets et ressources. En développement seulement : `cityDebug.firstPersonDebug(true)` permet de comparer avec l’ancienne vue ; `false` restaure la troisième personne.
+
+```powershell
+npm.cmd run test:camera
+npm.cmd run test:character
+node scripts/visual-check.mjs http://127.0.0.1:5177/
+```
+
+Les captures V11 sont séparées dans `artifacts/visual-v11` ; les références V8/V9/V10 restent conservées. Résultats et limites : [VALIDATION.md](VALIDATION.md). L’archive [0.10.1](VALIDATION_0_10_1.md) conserve les mesures précédentes.
+
+**Menu → PLAYTEST** lance une nouvelle campagne Vigilante, tutoriels ON, qualité AUTO, avec télémétrie locale. **Échap** permet de signaler un problème, répondre au questionnaire facultatif et exporter `gotham-playtest-<date>.json`. Les données restent sur cet appareil jusqu'à export manuel. Aucun envoi réseau ni donnée machine détaillée ; ne mettez pas de données personnelles dans les champs libres.
+
+OPTIONS → **PLAYTEST TELEMETRY ON / OFF**. OFF par défaut hors démarrage PLAYTEST. Un seul journal borné est conservé dans `localStorage` ; exportez avant une nouvelle session. CONTINUER reprend le même journal. Le guide court, les cinq sessions A–E et les limites des métriques sont dans [PLAYTEST_GUIDE.md](PLAYTEST_GUIDE.md).
+
+```powershell
+node scripts/playtest-report.mjs rapport-A.json rapport-B.json > synthese.json
+npm.cmd run test:playtest
+```
+
+La base 0.10.1 ne change ni équilibrage, ni missions, ni physique, ni rendu 3D, ni IA. Les observateurs s'attachent aux actions existantes. Le schéma de sauvegarde reste V2 ; le journal séparé utilise `PLAYTEST_LOG_VERSION = 2`. [Validation actuelle](VALIDATION.md) · [Archive de validation 0.10.0](VALIDATION_V10.md).
+
+## Base V10 conservée
 
 V10 conserve la campagne et le monde V9. Elle ajoute des conseils contextuels persistants, une page COMMANDES, une sauvegarde de secours, une récupération volontaire de NIGHTRIDER, des marqueurs d'étage et les options de sous-titres / réduction des flashes. La carte et le journal sont rafraîchis lors des changements utiles ; les projections de marqueurs sont limitées à dix mises à jour par seconde. Le grappin garde ses collisions balayées et dégage désormais les pieds avant une corniche quand un trajet sûr est possible.
 
@@ -12,7 +47,7 @@ Pause → **RÉCUPÉRER NIGHTRIDER** ramène le véhicule au garage. Au volant, 
 
 La campagne automatisée valide les sept missions avec trois approches et reload à chaque checkpoint. Le contrôle de traversée teste trente ancrages, quatre situations de planage, vingt-neuf échelles et le graphe des cinquante-trois toits. Ces fixtures ne remplacent pas une partie humaine : [PLAYTEST.md](PLAYTEST.md) définit la checklist et les critères de blocage avant publication. Les mesures, le comparatif V9/V10, les ressources et les limites sont dans [VALIDATION.md](VALIDATION.md).
 
-Les contrôles techniques passent, avec un soak de 307 secondes et des ressources GPU stables. La dernière session production mesure environ 57 FPS ; la même cadence est reproduite sur page Chrome vide et sur le build V9. La cible stable de 59 FPS et la validation humaine restent à confirmer avant publication.
+Lors de la validation 0.10.0, le soak durait 307 secondes et les ressources GPU restaient stables. Cette session production mesurait environ 57 FPS, reproduits sur une page Chrome vide et sur le build V9. Les résultats de 0.10.1 figurent dans VALIDATION.md ; le playtest humain reste à effectuer.
 
 ```powershell
 npm.cmd test
@@ -507,7 +542,7 @@ Les collisions des acteurs d’ambiance restent une approximation 2D ; celles du
 
 ## Validation et mesures
 
-`npm test` exécute **210 tests** : les **185 tests historiques V2–V9 inchangés** et 25 tests V10. La RC ajoute notamment campagne runtime, cent cycles save/load, backup, corruption, tutoriels, échec/reprise, récupération véhicule, accessibilité et compteurs de spikes. Les tests artistiques, de physique, de grappin, de planage, de conduite à 30/60/120 FPS et de persistance historique restent conservés.
+`npm test` exécute **230 tests** : les **210 tests antérieurs conservés** et 20 tests de playtest. Seule l'assertion de numéro de version du test V10 est actualisée à 0.10.1. Sont couverts campagne runtime, cent cycles save/load, backup, corruption, tutoriels, échec/reprise, récupération véhicule, accessibilité, télémétrie OFF/ON, timing, compteurs, bornes du journal, formulaires, contexte et synthèse des rapports. Les tests artistiques, de physique, de grappin, de planage, de conduite à 30/60/120 FPS et de persistance historique restent conservés.
 
 Le contrôle Chrome V5 ajoute Exploration/Vigilante, apparition et activation de mission, scanner et HUD dans les deux builds. En développement, des fixtures sur les objets réels vérifient aussi neutralisation, dégâts, réapparition et transition grappin/planage. Elles ne sont pas exposées dans le produit. La procédure manuelle complémentaire et l’inventaire complet des fichiers figurent dans [VALIDATION.md](VALIDATION.md).
 

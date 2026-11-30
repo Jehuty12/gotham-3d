@@ -1,0 +1,81 @@
+{
+  "sessions": 6,
+  "averageMinutes": 0.034705833333333345,
+  "averageMissionReached": 1,
+  "averageStoryCompleted": 0,
+  "mostRetried": [
+    {
+      "id": "story-1",
+      "retries": 0,
+      "checkpointRetries": 0,
+      "abandons": 0,
+      "deaths": 0,
+      "durationSeconds": 12.494100000000003
+    }
+  ],
+  "mostAbandoned": [
+    {
+      "id": "story-1",
+      "retries": 0,
+      "checkpointRetries": 0,
+      "abandons": 0,
+      "deaths": 0,
+      "durationSeconds": 12.494100000000003
+    }
+  ],
+  "deathsByMission": {
+    "story-1": 0
+  },
+  "deathsFreeRoam": 0,
+  "vehicleRecoveries": 0,
+  "stuckRecoveries": 0,
+  "issuesBySeverity": {
+    "BLOCKER": 0,
+    "MAJOR": 0,
+    "MINOR": 6,
+    "POLISH": 0
+  },
+  "questionnaire": {
+    "movement": {
+      "responses": 6,
+      "mean": 4
+    },
+    "grapple": {
+      "responses": 0,
+      "mean": null
+    },
+    "glide": {
+      "responses": 0,
+      "mean": null
+    },
+    "combat": {
+      "responses": 0,
+      "mean": null
+    },
+    "driving": {
+      "responses": 0,
+      "mean": null
+    },
+    "objectives": {
+      "responses": 0,
+      "mean": null
+    },
+    "difficulty": {
+      "responses": 6,
+      "mean": 3
+    },
+    "interface": {
+      "responses": 0,
+      "mean": null
+    },
+    "atmosphere": {
+      "responses": 0,
+      "mean": null
+    },
+    "continue": {
+      "responses": 0,
+      "mean": null
+    }
+  },
+  "note": "Same session ID is counted once; last supplied export wins. Timings are active gameplay time; difficulty 1=easy, 5=hard, other ratings 1=poor, 5=excellent. Issues are the bounded retained log, not all lifetime issues."
+}

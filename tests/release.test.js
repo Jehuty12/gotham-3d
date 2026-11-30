@@ -22,7 +22,7 @@ const f=contentFixture(),{living:l,content:c,player}=f,g=l.gameplay;
 const tutorials=l.runtime.tutorials=new TutorialManager(l,player,{ui:false});
 test.after(()=>f.dispose());test.beforeEach(()=>{c.reset();g.setMode('VIGILANTE');g.vehicles.exit(new Vector3(0,1.75,54));c.teleport({position:[0,1.75,54],domain:'exterior'});f.options.apply({});tutorials.restore();});
 const store=()=>{const values=new Map();return {values,getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,value),removeItem:key=>values.delete(key)};};
-test('V10 keeps save schema 2 and semantic release version',()=>{assert.equal(GAME_VERSION,'0.10.0');assert.equal(SAVE_VERSION,2);});
+test('V10 keeps save schema 2 and semantic release version',()=>{assert.equal(GAME_VERSION,'0.11.0');assert.equal(SAVE_VERSION,2);});
 test('tutorial appears once, survives restore and new game resets it',()=>{assert.ok(tutorials.show('move'));assert.equal(tutorials.show('move'),false);const save=f.persistence.capture();tutorials.restore();assert.ok(f.persistence.restore(save));assert.equal(tutorials.show('move'),false);f.persistence.reset();assert.deepEqual(tutorials.capture(),[]);});
 test('tutorial preferences suppress nonessential or all prompts',()=>{f.options.settings.tutorials='MINIMAL';assert.equal(tutorials.show('move'),false);assert.ok(tutorials.show('grapple'));f.options.settings.tutorials='OFF';assert.equal(tutorials.show('scanner'),false);assert.equal(normalizeSettings({tutorials:'invalid'}).tutorials,'ON');});
 test('Exploration never introduces combat, scanner or grapple tutorials',()=>{g.setMode('EXPLORATION');for(let i=0;i<1000;i++)tutorials.update(.1);assert.ok(!tutorials.capture().some(id=>['scanner','grapple','glide','combat','dodge'].includes(id)));});

@@ -8,6 +8,8 @@ import { ART_DIRECTION } from './art/ArtDirection.js';
 import { warmArtShaders } from './rendering/ShaderWarmup.js';
 import { City } from './world/City.js';
 import { CityLights } from './lighting/CityLights.js';
+import { ThirdPersonController } from './player/ThirdPersonController.js';
+import { CameraEffects } from './camera/CameraEffects.js';
 import { PlayerController } from './player/PlayerController.js';
 import { CITY_SEED } from './world/districts.js';
 import { Minimap } from './ui/Minimap.js';
@@ -61,6 +63,9 @@ async function start() {
   bindSettings(living, events.signal);
   const runtime=new WorldRuntime(living,player,events.signal,showError);
   living.session=runtime;
+  loading.phase('Chargement des personnages',.92);await new Promise(requestAnimationFrame);
+  const thirdPerson=living.thirdPerson=new ThirdPersonController(living,player);await thirdPerson.preload();thirdPerson.update(0);
+  composer.passes[0].camera=thirdPerson.view.camera;runtime.camera=new CameraEffects(thirdPerson.view.camera);
   if(import.meta.env.DEV){const {installDevCommands}=await import('./systems/DevCommands.js');runtime.cleanups.push(installDevCommands(living));}
   living.update(1/30);living.vertical.update(0);living.gameplay.update(0);
   city.resources.materialManager.adoptScene(scene);
@@ -94,13 +99,15 @@ async function start() {
     if(delta>0){living.update(delta);living.vertical.update(delta);living.gameplay.update(delta);}else{living.update(0);living.gameplay.vehicles?.render(living.gameplay);}
     living.content.update(delta);
     runtime.tutorials.update(delta);
+    thirdPerson.update(delta);
     mapElapsed += Math.min(rawDelta,.1);
     if (mapElapsed > 0.1) { runtime.profiler.measure('minimapUpdate',()=>minimap.draw()); mapElapsed = 0; }
     runtime.profiler.record('update',performance.now()-updateStart);const renderStart=performance.now();
     renderer.info.reset();
     runtime.camera.apply(delta,living,player,runtime.options.settings);
+    if(!living.gameplay.vehicles.driving&&!thirdPerson.view.firstPersonDebug&&runtime.options.settings.cameraCollision!==false)thirdPerson.view.camera.position.copy(thirdPerson.view.collision.sweep(thirdPerson.view.pivot,thirdPerson.view.camera.position));
     grading.update(delta,living,runtime.options.settings,runtime.storm.flash);
-    if (living.performance.profile.bloom) composer.render(delta); else renderer.render(scene, camera);
+    if (living.performance.profile.bloom) composer.render(delta); else renderer.render(scene, thirdPerson.view.camera);
     runtime.camera.restore();runtime.profiler.record('render',performance.now()-renderStart);runtime.afterFrame(rawDelta);
     living.performance.recordFrame(rawDelta, renderer.info.render.calls, renderer.info.render.triangles);
     debug.update(Math.min(rawDelta, 0.25));
@@ -108,7 +115,7 @@ async function start() {
   if (import.meta.hot) import.meta.hot.dispose(() => {
     renderer.setAnimationLoop(null);
     if (player.controls.isLocked) player.controls.unlock();
-    runtime.dispose();living.dispose(); debug.dispose(); player.dispose(); events.abort();
+    thirdPerson.dispose();runtime.dispose();living.dispose(); debug.dispose(); player.dispose(); events.abort();
     const geometries = new Set(), materials = new Set(), textures = new Set();
     scene.traverse(object => {
       if (object.geometry) geometries.add(object.geometry);

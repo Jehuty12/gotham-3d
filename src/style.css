@@ -64,3 +64,12 @@ body:not(.playing) #recover-vehicle{display:inline-block}body:not(.playing) .con
 .high-contrast .content-marker{color:#fff;background:#000;border:2px solid #fff}.high-contrast .content-hud{color:#fff;border-color:#fff}
 .reduce-flashes .attack-hit{box-shadow:none!important}
 @media(max-height:760px){.content-hud{top:85px;max-width:29vw}.content-radio{left:30%;width:40%;bottom:7vh}.intro{max-height:70vh}.map-panel{bottom:72px}#settings-panel{top:8vh;bottom:auto;max-height:84vh}.topbar{padding:22px 32px}.brand{font-size:15px}.content-body canvas,.content-list{max-height:62vh}}
+/* Local playtest tools: ordinary DOM, only shown from pause/menu. */
+#playtest-actions { border-top: 1px solid #668b86; margin-top: 12px; padding-top: 8px; }
+#playtest-actions p { max-width: 40rem; font-size: .8rem; line-height: 1.4; }
+#playtest-dialog { color: #e6efec; background: #0d2028; border: 1px solid #9bc9c1; width: min(42rem, 90vw); max-height: 85vh; padding: 20px; font-size: calc(1rem * var(--ui-scale, 1)); overflow: auto; }
+#playtest-dialog::backdrop { background: #000b; }
+#playtest-dialog label { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; }
+#playtest-dialog textarea, #playtest-dialog select { font: inherit; color: #e6efec; background: #102c34; padding: 8px; border: 1px solid #769e98; }
+#playtest-dialog pre { white-space: pre-wrap; font: inherit; font-size: .85em; }
+#playtest-dialog button { margin: 6px; padding: 10px; }

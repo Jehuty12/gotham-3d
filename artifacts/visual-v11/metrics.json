@@ -1,0 +1,864 @@
+{
+  "date": "2026-10-04T08:36:38.812Z",
+  "target": "http://127.0.0.1:5177/",
+  "viewport": [
+    1440,
+    900
+  ],
+  "checks": "passed",
+  "comparison": "No perceptual comparison implemented; fixed fixtures and render metrics only. V8 references preserved in artifacts/visual.",
+  "views": [
+    {
+      "name": "downtown",
+      "fixture": {
+        "position": [
+          64,
+          7,
+          -51
+        ],
+        "quaternion": [
+          0.34445191607102416,
+          -0.2118092019341912,
+          0.08007817735722421,
+          0.9110857396546967
+        ],
+        "time": 180,
+        "rain": 0.45,
+        "seed": 1989
+      },
+      "drawCalls": 361,
+      "triangles": 449555,
+      "visibleBuildings": 19,
+      "props": 100,
+      "signs": 7,
+      "lights": 7,
+      "facadeInstances": 14128,
+      "geometries": 28,
+      "textures": 47,
+      "character": "AIRBORNE",
+      "model": "PROCEDURAL_HUMANOID",
+      "cameraMode": "THIRD_PERSON_STANDARD",
+      "visibleCharacters": 3,
+      "skinned": 0,
+      "mixers": 0
+    },
+    {
+      "name": "old-gotham",
+      "fixture": {
+        "position": [
+          -128,
+          4,
+          -134
+        ],
+        "quaternion": [
+          0.12373803818703484,
+          0.2980983918805741,
+          -0.039004980434496156,
+          0.9456769311795357
+        ],
+        "time": 180,
+        "rain": 0.45,
+        "seed": 1989
+      },
+      "drawCalls": 254,
+      "triangles": 242621,
+      "visibleBuildings": 3,
+      "props": 52,
+      "signs": 5,
+      "lights": 6,
+      "facadeInstances": 7896,
+      "geometries": 28,
+      "textures": 47,
+      "character": "AIRBORNE",
+      "model": "PROCEDURAL_HUMANOID",
+      "cameraMode": "THIRD_PERSON_STANDARD",
+      "visibleCharacters": 3,
+      "skinned": 0,
+      "mixers": 0
+    },
+    {
+      "name": "industrial",
+      "fixture": {
+        "position": [
+          -128,
+          5,
+          129
+        ],
+        "quaternion": [
+          0.05278021518515793,
+          0.9195929471217967,
+          -0.1326009806947375,
+          0.36603284061358554
+        ],
+        "time": 180,
+        "rain": 0.45,
+        "seed": 1989
+      },
+      "drawCalls": 214,
+      "triangles": 64944,
+      "visibleBuildings": 3,
+      "props": 36,
+      "signs": 7,
+      "lights": 6,
+      "facadeInstances": 1034,
+      "geometries": 28,
+      "textures": 47,
+      "character": "AIRBORNE",
+      "model": "PROCEDURAL_HUMANOID",
+      "cameraMode": "THIRD_PERSON_STANDARD",
+      "visibleCharacters": 4,
+      "skinned": 0,
+      "mixers": 0
+    },
+    {
+      "name": "docks",
+      "fixture": {
+        "position": [
+          195,
+          4,
+          128
+        ],
+        "quaternion": [
+          -0.05140147574407494,
+          0.8994345845382755,
+          -0.110124290879276,
+          -0.4198189573925022
+        ],
+        "time": 180,
+        "rain": 0.45,
+        "seed": 1989
+      },
+      "drawCalls": 125,
+      "triangles": 18929,
+      "visibleBuildings": 1,
+      "props": 10,
+      "signs": 2,
+      "lights": 6,
+      "facadeInstances": 76,
+      "geometries": 28,
+      "textures": 47,
+      "character": "AIRBORNE",
+      "model": "PROCEDURAL_HUMANOID",
+      "cameraMode": "THIRD_PERSON_STANDARD",
+      "visibleCharacters": 1,
+      "skinned": 0,
+      "mixers": 0
+    },
+    {
+      "name": "cathedral",
+      "fixture": {
+        "position": [
+          -32,
+          5,
+          -57
+        ],
+        "quaternion": [
+          0.39419933663217077,
+          0,
+          0,
+          0.9190249632076142
+        ],
+        "time": 180,
+        "rain": 0.45,
+        "seed": 1989
+      },
+      "drawCalls": 390,
+      "triangles": 533573,
+      "visibleBuildings": 23,
+      "props": 64,
+      "signs": 2,
+      "lights": 7,
+      "facadeInstances": 14281,
+      "geometries": 28,
+      "textures": 47,
+      "character": "AIRBORNE",
+      "model": "PROCEDURAL_HUMANOID",
+      "cameraMode": "THIRD_PERSON_STANDARD",
+      "visibleCharacters": 6,
+      "skinned": 0,
+      "mixers": 0
+    },
+    {
+      "name": "meridian",
+      "fixture": {
+        "position": [
+          32,
+          6,
+          -51
+        ],
+        "quaternion": [
+          0.5071277298774777,
+          0,
+          0,
+          0.8618709100493623
+        ],
+        "time": 180,
+        "rain": 0.45,
+        "seed": 1989
+      },
+      "drawCalls": 273,
+      "triangles": 401753,
+      "visibleBuildings": 21,
+      "props": 48,
+      "signs": 3,
+      "lights": 7,
+      "facadeInstances": 12269,
+      "geometries": 28,
+      "textures": 47,
+      "character": "AIRBORNE",
+      "model": "PROCEDURAL_HUMANOID",
+      "cameraMode": "THIRD_PERSON_STANDARD",
+      "visibleCharacters": 5,
+      "skinned": 0,
+      "mixers": 0
+    },
+    {
+      "name": "municipal",
+      "fixture": {
+        "position": [
+          -59,
+          16,
+          76
+        ],
+        "quaternion": [
+          0.00931973636590245,
+          -0.27171991263639106,
+          0.002631492454704717,
+          0.962327650459241
+        ],
+        "time": 180,
+        "rain": 0.45,
+        "seed": 1989
+      },
+      "drawCalls": 542,
+      "triangles": 354253,
+      "visibleBuildings": 56,
+      "props": 64,
+      "signs": 21,
+      "lights": 7,
+      "facadeInstances": 3834,
+      "geometries": 28,
+      "textures": 47,
+      "character": "AIRBORNE",
+      "model": "PROCEDURAL_HUMANOID",
+      "cameraMode": "THIRD_PERSON_STANDARD",
+      "visibleCharacters": 8,
+      "skinned": 0,
+      "mixers": 0
+    },
+    {
+      "name": "metro",
+      "fixture": {
+        "position": [
+          65,
+          12,
+          -104
+        ],
+        "quaternion": [
+          0.020797250465122038,
+          0.020815280167924707,
+          -0.00043308816057924346,
+          0.9995669116768855
+        ],
+        "time": 180,
+        "rain": 0.45,
+        "seed": 1989
+      },
+      "drawCalls": 358,
+      "triangles": 461233,
+      "visibleBuildings": 7,
+      "props": 88,
+      "signs": 20,
+      "lights": 6,
+      "facadeInstances": 16078,
+      "geometries": 28,
+      "textures": 47,
+      "character": "AIRBORNE",
+      "model": "PROCEDURAL_HUMANOID",
+      "cameraMode": "THIRD_PERSON_STANDARD",
+      "visibleCharacters": 2,
+      "skinned": 0,
+      "mixers": 0
+    },
+    {
+      "name": "interior",
+      "fixture": {
+        "position": [
+          -32,
+          1.99,
+          38
+        ],
+        "quaternion": [
+          -0.01582738319333308,
+          0,
+          0,
+          0.9998747391254824
+        ],
+        "time": 180,
+        "rain": 0.45,
+        "seed": 1989
+      },
+      "drawCalls": 170,
+      "triangles": 97530,
+      "visibleBuildings": 0,
+      "props": 36,
+      "signs": 6,
+      "lights": 1,
+      "facadeInstances": 3024,
+      "geometries": 28,
+      "textures": 47,
+      "character": "AIRBORNE",
+      "model": "PROCEDURAL_HUMANOID",
+      "cameraMode": "THIRD_PERSON_CLOSE",
+      "visibleCharacters": 1,
+      "skinned": 0,
+      "mixers": 0
+    },
+    {
+      "name": "rain",
+      "fixture": {
+        "position": [
+          64,
+          2,
+          -60
+        ],
+        "quaternion": [
+          0.06306864277471168,
+          -0.3817907174413824,
+          0.026123887197749482,
+          0.9217243280351396
+        ],
+        "time": 180,
+        "rain": 1,
+        "seed": 1989
+      },
+      "drawCalls": 377,
+      "triangles": 409472,
+      "visibleBuildings": 14,
+      "props": 96,
+      "signs": 25,
+      "lights": 7,
+      "facadeInstances": 12030,
+      "geometries": 28,
+      "textures": 47,
+      "character": "AIRBORNE",
+      "model": "PROCEDURAL_HUMANOID",
+      "cameraMode": "THIRD_PERSON_STANDARD",
+      "visibleCharacters": 3,
+      "skinned": 0,
+      "mixers": 0
+    },
+    {
+      "name": "v9-theatre",
+      "fixture": {
+        "position": [
+          -26,
+          4,
+          -193
+        ],
+        "quaternion": [
+          0.07882238086390303,
+          -0.28879974186537755,
+          0.023865496633622415,
+          0.9538407516162579
+        ],
+        "time": 180,
+        "rain": 0.45,
+        "seed": 1989
+      },
+      "drawCalls": 236,
+      "triangles": 285375,
+      "visibleBuildings": 6,
+      "props": 44,
+      "signs": 13,
+      "lights": 6,
+      "facadeInstances": 9528,
+      "geometries": 28,
+      "textures": 47,
+      "character": "AIRBORNE",
+      "model": "PROCEDURAL_HUMANOID",
+      "cameraMode": "THIRD_PERSON_STANDARD",
+      "visibleCharacters": 1,
+      "skinned": 0,
+      "mixers": 0
+    },
+    {
+      "name": "v9-docks-mission",
+      "fixture": {
+        "position": [
+          32,
+          4,
+          249
+        ],
+        "quaternion": [
+          0.07234272813946899,
+          0.18859362582994615,
+          -0.013931936465711219,
+          0.9792879429095247
+        ],
+        "time": 180,
+        "rain": 0.45,
+        "seed": 1989
+      },
+      "drawCalls": 619,
+      "triangles": 255876,
+      "visibleBuildings": 91,
+      "props": 44,
+      "signs": 19,
+      "lights": 6,
+      "facadeInstances": 518,
+      "geometries": 28,
+      "textures": 47,
+      "character": "AIRBORNE",
+      "model": "PROCEDURAL_HUMANOID",
+      "cameraMode": "THIRD_PERSON_STANDARD",
+      "visibleCharacters": 19,
+      "skinned": 0,
+      "mixers": 0
+    },
+    {
+      "name": "v9-rooftop",
+      "fixture": {
+        "position": [
+          87.5,
+          101,
+          -161
+        ],
+        "quaternion": [
+          -0.02257215210972257,
+          -0.5562342956357389,
+          -0.015116406036686925,
+          0.8305813630080338
+        ],
+        "time": 180,
+        "rain": 0.45,
+        "seed": 1989
+      },
+      "drawCalls": 212,
+      "triangles": 316623,
+      "visibleBuildings": 4,
+      "props": 32,
+      "signs": 6,
+      "lights": 6,
+      "facadeInstances": 12008,
+      "geometries": 28,
+      "textures": 47,
+      "character": "AIRBORNE",
+      "model": "PROCEDURAL_HUMANOID",
+      "cameraMode": "THIRD_PERSON_STANDARD",
+      "visibleCharacters": 1,
+      "skinned": 0,
+      "mixers": 0
+    },
+    {
+      "name": "v9-underground",
+      "fixture": {
+        "position": [
+          -64,
+          -6.25,
+          90
+        ],
+        "quaternion": [
+          0,
+          0.9998780115811826,
+          -0.015619281560321214,
+          0
+        ],
+        "time": 180,
+        "rain": 0.45,
+        "seed": 1989
+      },
+      "drawCalls": 62,
+      "triangles": 8266,
+      "visibleBuildings": 0,
+      "props": 0,
+      "signs": 0,
+      "lights": 0,
+      "facadeInstances": 0,
+      "geometries": 28,
+      "textures": 47,
+      "character": "AIRBORNE",
+      "model": "PROCEDURAL_HUMANOID",
+      "cameraMode": "THIRD_PERSON_CLOSE",
+      "visibleCharacters": 1,
+      "skinned": 0,
+      "mixers": 0
+    },
+    {
+      "name": "v9-garage",
+      "fixture": {
+        "position": [
+          -7,
+          3,
+          44
+        ],
+        "quaternion": [
+          -0.0415586438368745,
+          0,
+          0,
+          0.999136066370562
+        ],
+        "time": 180,
+        "rain": 0.45,
+        "seed": 1989
+      },
+      "drawCalls": 598,
+      "triangles": 580652,
+      "visibleBuildings": 54,
+      "props": 112,
+      "signs": 44,
+      "lights": 7,
+      "facadeInstances": 11560,
+      "geometries": 28,
+      "textures": 47,
+      "character": "AIRBORNE",
+      "model": "PROCEDURAL_HUMANOID",
+      "cameraMode": "THIRD_PERSON_STANDARD",
+      "visibleCharacters": 10,
+      "skinned": 0,
+      "mixers": 0
+    },
+    {
+      "name": "v11-player-idle",
+      "fixture": {
+        "position": [
+          0,
+          1.75,
+          54
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "time": 180,
+        "rain": 0.45,
+        "seed": 1989
+      },
+      "drawCalls": 584,
+      "triangles": 573858,
+      "visibleBuildings": 58,
+      "props": 104,
+      "signs": 41,
+      "lights": 7,
+      "facadeInstances": 10418,
+      "geometries": 28,
+      "textures": 47,
+      "character": "IDLE",
+      "model": "PROCEDURAL_HUMANOID",
+      "cameraMode": "THIRD_PERSON_STANDARD",
+      "visibleCharacters": 26,
+      "skinned": 0,
+      "mixers": 0
+    },
+    {
+      "name": "v11-player-sprint",
+      "fixture": {
+        "position": [
+          0,
+          1.75,
+          54
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "time": 180,
+        "rain": 0.45,
+        "seed": 1989
+      },
+      "drawCalls": 584,
+      "triangles": 573858,
+      "visibleBuildings": 58,
+      "props": 104,
+      "signs": 41,
+      "lights": 7,
+      "facadeInstances": 10418,
+      "geometries": 28,
+      "textures": 47,
+      "character": "SPRINT",
+      "model": "PROCEDURAL_HUMANOID",
+      "cameraMode": "THIRD_PERSON_STANDARD",
+      "visibleCharacters": 26,
+      "skinned": 0,
+      "mixers": 0
+    },
+    {
+      "name": "v11-rooftop",
+      "fixture": {
+        "position": [
+          87.5,
+          96.84170029877328,
+          -165.9981845542565
+        ],
+        "quaternion": [
+          -0.07343610178544258,
+          0.1981108351706703,
+          0.014886234800545552,
+          0.9773114324287836
+        ],
+        "time": 180,
+        "rain": 0.45,
+        "seed": 1989
+      },
+      "drawCalls": 242,
+      "triangles": 337072,
+      "visibleBuildings": 5,
+      "props": 32,
+      "signs": 3,
+      "lights": 6,
+      "facadeInstances": 11778,
+      "geometries": 28,
+      "textures": 47,
+      "character": "IDLE",
+      "model": "PROCEDURAL_HUMANOID",
+      "cameraMode": "THIRD_PERSON_STANDARD",
+      "visibleCharacters": 1,
+      "skinned": 0,
+      "mixers": 0
+    },
+    {
+      "name": "v11-grappling",
+      "fixture": {
+        "position": [
+          87.5,
+          96.84170029877328,
+          -165.9981845542565
+        ],
+        "quaternion": [
+          -0.07343610178544258,
+          0.1981108351706703,
+          0.014886234800545552,
+          0.9773114324287836
+        ],
+        "time": 180,
+        "rain": 0.45,
+        "seed": 1989
+      },
+      "drawCalls": 242,
+      "triangles": 337072,
+      "visibleBuildings": 5,
+      "props": 32,
+      "signs": 3,
+      "lights": 6,
+      "facadeInstances": 11778,
+      "geometries": 28,
+      "textures": 47,
+      "character": "GRAPPLE_PULL",
+      "model": "PROCEDURAL_HUMANOID",
+      "cameraMode": "THIRD_PERSON_STANDARD",
+      "visibleCharacters": 1,
+      "skinned": 0,
+      "mixers": 0
+    },
+    {
+      "name": "v11-gliding",
+      "fixture": {
+        "position": [
+          87.5,
+          96.84170029877328,
+          -165.9981845542565
+        ],
+        "quaternion": [
+          -0.07343610178544258,
+          0.1981108351706703,
+          0.014886234800545552,
+          0.9773114324287836
+        ],
+        "time": 180,
+        "rain": 0.45,
+        "seed": 1989
+      },
+      "drawCalls": 242,
+      "triangles": 337072,
+      "visibleBuildings": 5,
+      "props": 32,
+      "signs": 3,
+      "lights": 6,
+      "facadeInstances": 11778,
+      "geometries": 28,
+      "textures": 47,
+      "character": "GLIDE",
+      "model": "PROCEDURAL_HUMANOID",
+      "cameraMode": "THIRD_PERSON_STANDARD",
+      "visibleCharacters": 1,
+      "skinned": 0,
+      "mixers": 0
+    },
+    {
+      "name": "v11-combat",
+      "fixture": {
+        "position": [
+          -32,
+          1.99,
+          100.60436824536882
+        ],
+        "quaternion": [
+          -0.0415586438368745,
+          0,
+          0,
+          0.999136066370562
+        ],
+        "time": 180,
+        "rain": 0.45,
+        "seed": 1989
+      },
+      "drawCalls": 547,
+      "triangles": 383139,
+      "visibleBuildings": 71,
+      "props": 72,
+      "signs": 24,
+      "lights": 7,
+      "facadeInstances": 3216,
+      "geometries": 28,
+      "textures": 47,
+      "character": "ATTACK_LIGHT",
+      "model": "PROCEDURAL_HUMANOID",
+      "cameraMode": "THIRD_PERSON_STANDARD",
+      "visibleCharacters": 17,
+      "skinned": 0,
+      "mixers": 0
+    },
+    {
+      "name": "v11-interior",
+      "fixture": {
+        "position": [
+          -32,
+          1.99,
+          38
+        ],
+        "quaternion": [
+          -0.01582738319333308,
+          0,
+          0,
+          0.9998747391254824
+        ],
+        "time": 180,
+        "rain": 0.45,
+        "seed": 1989
+      },
+      "drawCalls": 170,
+      "triangles": 97530,
+      "visibleBuildings": 0,
+      "props": 36,
+      "signs": 6,
+      "lights": 1,
+      "facadeInstances": 3024,
+      "geometries": 28,
+      "textures": 47,
+      "character": "IDLE",
+      "model": "PROCEDURAL_HUMANOID",
+      "cameraMode": "THIRD_PERSON_CLOSE",
+      "visibleCharacters": 1,
+      "skinned": 0,
+      "mixers": 0
+    },
+    {
+      "name": "v11-nightrider",
+      "fixture": {
+        "position": [
+          -7.000000000000001,
+          4.25,
+          39
+        ],
+        "quaternion": [
+          -0.10587308162694294,
+          -6.793742670192418e-17,
+          -7.233398948323119e-18,
+          0.9943796511327123
+        ],
+        "time": 180,
+        "rain": 0.45,
+        "seed": 1989
+      },
+      "drawCalls": 533,
+      "triangles": 576102,
+      "visibleBuildings": 51,
+      "props": 112,
+      "signs": 43,
+      "lights": 7,
+      "facadeInstances": 11394,
+      "geometries": 28,
+      "textures": 47,
+      "character": "IDLE",
+      "model": "PROCEDURAL_HUMANOID",
+      "cameraMode": "VEHICLE",
+      "visibleCharacters": 27,
+      "skinned": 0,
+      "mixers": 0
+    },
+    {
+      "name": "v11-civilians",
+      "fixture": {
+        "position": [
+          19.13227787574907,
+          1.79,
+          75.55
+        ],
+        "quaternion": [
+          -0.064018439966448,
+          0.7042028396309279,
+          0.064018439966448,
+          0.7042028396309279
+        ],
+        "time": 180,
+        "rain": 0.45,
+        "seed": 1989
+      },
+      "drawCalls": 477,
+      "triangles": 292209,
+      "visibleBuildings": 37,
+      "props": 96,
+      "signs": 28,
+      "lights": 7,
+      "facadeInstances": 2002,
+      "geometries": 28,
+      "textures": 47,
+      "character": "IDLE",
+      "model": "PROCEDURAL_HUMANOID",
+      "cameraMode": "FIRST_PERSON_DEBUG",
+      "visibleCharacters": 39,
+      "skinned": 0,
+      "mixers": 0
+    },
+    {
+      "name": "v11-enemies",
+      "fixture": {
+        "position": [
+          -32,
+          1.99,
+          100.60436824536882
+        ],
+        "quaternion": [
+          -0.0415586438368745,
+          0,
+          0,
+          0.999136066370562
+        ],
+        "time": 180,
+        "rain": 0.45,
+        "seed": 1989
+      },
+      "drawCalls": 507,
+      "triangles": 379495,
+      "visibleBuildings": 71,
+      "props": 72,
+      "signs": 24,
+      "lights": 7,
+      "facadeInstances": 3216,
+      "geometries": 28,
+      "textures": 47,
+      "character": "IDLE",
+      "model": "PROCEDURAL_HUMANOID",
+      "cameraMode": "FIRST_PERSON_DEBUG",
+      "visibleCharacters": 16,
+      "skinned": 0,
+      "mixers": 0
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import { mkdir,readdir,readFile,writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { connectChrome } from './cdp.mjs';
+import { parseReport } from '../src/telemetry/PlaytestTelemetry.js';
+const c=await connectChrome(),target=process.argv[2]??'http://127.0.0.1:5177/',production=process.argv.includes('--production');
+const directory=resolve('artifacts/playtest-downloads');await mkdir(directory,{recursive:true});
+try{
+  await c.send('Emulation.setDeviceMetricsOverride',{width:1280,height:720,deviceScaleFactor:1,mobile:false});
+  await c.send('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:directory});
+  await c.send('Page.navigate',{url:target});await c.pause(3000);await c.evaluate('localStorage.clear()');await c.send('Page.reload');await c.pause(3000);
+  assert.equal(await c.evaluate('typeof globalThis.exportPlaytestReport'),production?'undefined':'function');
+  await c.click('#playtest-start');await c.pause(1300);
+  assert.equal((await c.stats()).gameMode,'VIGILANTE');assert.equal((await c.stats()).contentMission,'story-1');
+  assert.equal(await c.evaluate("document.querySelector('#option-tutorials').value"),'ON');
+  assert.equal(await c.evaluate("document.querySelector('#quality-select').value"),'AUTO');
+  await c.evaluate('document.exitPointerLock()');await c.pause(250);
+  await c.click('#playtest-issue');
+  assert.equal(await c.evaluate("document.querySelector('#playtest-dialog').open"),true);
+  const screenshot=await c.send('Page.captureScreenshot',{format:'png'});
+  await writeFile(`artifacts/playtest-form-${production?'production':'development'}.png`,Buffer.from(screenshot.data,'base64'));
+  await c.evaluate("document.querySelector('#playtest-dialog [name=description]').value='Contrôle automatisé : exemple de signalement, pas un bug observé.';document.querySelector('#playtest-dialog [name=severity]').value='MINOR';document.querySelector('#playtest-dialog form').requestSubmit()");
+  await c.click('#playtest-survey');
+  await c.evaluate("document.querySelector('#playtest-dialog [name=movement]').value='4';document.querySelector('#playtest-dialog [name=difficulty]').value='3';document.querySelector('#playtest-dialog [name=general]').value='Questionnaire automatisé de validation.';document.querySelector('#playtest-dialog form').requestSubmit()");
+  await c.click('#save-game');
+  const before=await c.evaluate("JSON.parse(localStorage.getItem('gotham-playtest-v1'))");assert.equal(before.missions[0].starts,1);assert.equal(before.issues.length,1);assert.equal(before.issues[0].context.mission,'story-1');assert.equal(before.questionnaire.ratings.movement,4);
+  await c.send('Page.reload');await c.pause(3000);await c.click('#continue-game');await c.pause(1200);await c.evaluate('document.exitPointerLock()');await c.pause(250);
+  await c.click('#menu-options');await c.evaluate("const e=document.querySelector('#option-playtestTelemetry');e.value='OFF';e.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('#settings-panel').hidden=true");await c.pause(150);
+  const paused=await c.evaluate("JSON.parse(localStorage.getItem('gotham-playtest-v1')).session.durationSeconds");await c.click('#enter');await c.pause(500);await c.evaluate('document.exitPointerLock()');await c.pause(200);
+  const files=new Set(await readdir(directory));await c.click('#playtest-export');await c.pause(500);
+  const filename=(await readdir(directory)).find(name=>!files.has(name)&&name.endsWith('.json'));assert.ok(filename,'Manual browser download exists');assert.match(filename,/^gotham-playtest-/);
+  const report=parseReport(await readFile(resolve(directory,filename),'utf8'));assert.ok(report);assert.equal(report.session.id,before.session.id);assert.equal(report.session.durationSeconds,paused);assert.equal(report.missions[0].starts,1);assert.equal(report.issues.length,1);
+  await c.click('#playtest-start');assert.equal(await c.evaluate("document.querySelector('#new-game-confirm').hidden"),false);await c.click('#cancel-new');
+  assert.deepEqual(c.errors,[]);assert.deepEqual(c.warnings,[]);
+  await writeFile(`artifacts/playtest-browser-${production?'production':'development'}.json`,JSON.stringify({date:new Date().toISOString(),checks:'passed',target,download:filename,bytes:Buffer.byteLength(await readFile(resolve(directory,filename),'utf8')),checksPerformed:['opt-in menu','campaign from beginning','AUTO and tutorials ON','issue context','questionnaire','same session after reload','OFF freezes collection','manual JSON download','replacement confirmation','dev command isolation'],errors:c.errors,warnings:c.warnings},null,2));
+  console.log('PLAYTEST browser',production?'production':'development','PASS');
+}finally{c.close();}

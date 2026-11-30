@@ -1,6 +1,6 @@
 {
   "name": "playtest-and-release-candidate",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -14,7 +14,10 @@
     "test:content": "node scripts/content-check.mjs",
     "test:campaign": "node scripts/campaign-check.mjs",
     "test:traversal": "node scripts/traversal-check.mjs",
-    "test:pacing": "node scripts/pacing-check.mjs"
+    "test:pacing": "node scripts/pacing-check.mjs",
+    "test:playtest": "node scripts/playtest-size.mjs",
+    "test:camera": "node scripts/camera-check.mjs",
+    "test:character": "node scripts/character-check.mjs"
   },
   "devDependencies": {
     "vite": "^8.3.0"

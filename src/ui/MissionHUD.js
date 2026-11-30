@@ -9,7 +9,7 @@ export class MissionHUD {
     if(mode!=='VIGILANTE')return;
     if(director.living.content?.active){this.element.textContent=`VIGILANTE · ${Math.round(health.hp)} PV\n[V] Scanner ${scanner.duration>0?'ACTIF':scanner.cooldown>0?Math.ceil(scanner.cooldown)+' s':'prêt'}`;return;}
     const m=missions.active??missions.offer(camera.position),distance=m?Math.round(camera.position.distanceTo(m.position)):0;
-    let direction='';if(m){const local=m.position.clone().project(camera);direction=local.x>1?' →':local.x<-1?' ←':local.z>1?' ↶':'';}
+    let direction='';if(m){const local=m.position.clone().project(director.living.renderCamera??camera);direction=local.x>1?' →':local.x<-1?' ←':local.z>1?' ↶':'';}
     this.element.textContent=health.dead?'REPLI EN COURS…':`VIGILANTE · ${Math.round(health.hp)} PV\n${missions.active?'OBJECTIF':'[M] ACCEPTER UNE MISSION'}${direction}\n${m?.objective??'Recherche de signalements…'}${m?`\n${m.district} · ${distance} m\nApproches : ${m.approaches.join(' / ')}`:''}\n[V] Scanner ${scanner.duration>0?'ACTIF':scanner.cooldown>0?Math.ceil(scanner.cooldown)+' s':'prêt'} · [ALT] Esquive`;
   }
   dispose(){this.element.remove();this.shade.remove();}

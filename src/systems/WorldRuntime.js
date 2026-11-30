@@ -1,3 +1,6 @@
+import { PlaytestTelemetry } from '../telemetry/PlaytestTelemetry.js';
+import { PlaytestObserver } from '../telemetry/PlaytestObserver.js';
+import { PlaytestUI } from '../ui/PlaytestUI.js';
 import { StormSystem } from './StormSystem.js';
 import { TutorialManager } from '../ui/TutorialManager.js';
 import { CpuProfiler } from './CpuProfiler.js';
@@ -35,6 +38,7 @@ export class WorldRuntime {
     this.options.onChange=()=>{if(this.state.started)this.save.request('settings');};
     this.installMenu(signal);new ContentManager(living,player,{signal});this.installHooks();this.refreshMenu();
     this.tutorials=new TutorialManager(living,player);
+    this.telemetry=new PlaytestTelemetry(storage);this.playtestObserver=new PlaytestObserver(this);this.playtestUI=new PlaytestUI(this,signal);this.playtestUI.refresh();
     this.previousAction=player.onAction;player.onAction=code=>{if(this.state.state==='PLAYING'&&!this.transitions.active){if(code==='KeyE'&&living.content.interact())return;this.previousAction(code);}};
   }
   on(target,event,callback,signal){target.addEventListener(event,callback,{signal});this.listenerCount++;}
@@ -46,13 +50,13 @@ export class WorldRuntime {
     const extras=document.createElement('div');extras.innerHTML='<button id="explore-game">EXPLORATION</button><button id="credits-game">CRÉDITS</button><button id="recover-vehicle">RÉCUPÉRER NIGHTRIDER</button><p id="credits-text" hidden></p><p id="recovery-status" role="status"></p>';actions.append(extras);
     extras.querySelector('#credits-text').textContent=FR.credits;
     this.on(extras.querySelector('#credits-game'),'click',()=>{const e=extras.querySelector('#credits-text');e.hidden=!e.hidden;},signal);
-    this.on(extras.querySelector('#explore-game'),'click',()=>{document.querySelector('#game-mode').value='EXPLORATION';this.newGame();},signal);
+    this.on(extras.querySelector('#explore-game'),'click',()=>{this.pendingPlaytest=false;document.querySelector('#game-mode').value='EXPLORATION';this.newGame();},signal);
     this.on(extras.querySelector('#recover-vehicle'),'click',()=>{const v=this.living.gameplay.vehicles;const ok=v.recover();extras.querySelector('#recovery-status').textContent=ok?v.lastMessage:v.recoveryReason()||'Aucune destination compatible. Réessayez après déplacement.';},signal);
     this.on(enter,'click',()=>this.state.state==='PAUSED'?this.lock():this.newGame(),signal);
-    this.on(actions.querySelector('#new-game'),'click',()=>this.newGame(),signal);
+    this.on(actions.querySelector('#new-game'),'click',()=>{this.pendingPlaytest=false;this.newGame();},signal);
     this.on(actions.querySelector('#confirm-new'),'click',()=>this.newGame(true),signal);
-    this.on(actions.querySelector('#cancel-new'),'click',()=>{document.querySelector('#new-game-confirm').hidden=true;},signal);
-    this.on(actions.querySelector('#continue-game'),'click',()=>{const save=this.save.read(),recovered=this.save.recovered;if(save&&this.persistence.restore(save)){this.state.started=true;this.state.pause();this.refreshMenu();if(recovered)this.living.vertical.notify('Sauvegarde précédente récupérée.');this.transitions.trigger();this.lock();}},signal);
+    this.on(actions.querySelector('#cancel-new'),'click',()=>{document.querySelector('#new-game-confirm').hidden=true;this.pendingPlaytest=false;},signal);
+    this.on(actions.querySelector('#continue-game'),'click',()=>{const save=this.save.read(),recovered=this.save.recovered;if(save&&this.persistence.restore(save)){this.pendingPlaytest=false;this.state.started=true;this.state.pause();this.refreshMenu();if(recovered)this.living.vertical.notify('Sauvegarde précédente récupérée.');this.transitions.trigger();this.lock();}},signal);
     this.on(actions.querySelector('#menu-options'),'click',()=>{document.querySelector('#settings-panel').hidden=false;},signal);
     this.on(actions.querySelector('#save-game'),'click',()=>this.save.write(),signal);
     this.on(actions.querySelector('#return-menu'),'click',()=>{this.save.write();this.state.menu();this.refreshMenu();},signal);
@@ -61,17 +65,24 @@ export class WorldRuntime {
     this.player.controls.addEventListener('lock',lock);this.player.controls.addEventListener('unlock',unlock);this.listenerCount+=2;
     this.cleanups.push(()=>{this.player.controls.removeEventListener('lock',lock);this.player.controls.removeEventListener('unlock',unlock);});
     this.on(document,'visibilitychange',()=>{if(document.hidden&&this.player.controls.isLocked)this.player.controls.unlock();},signal);
-    this.on(window,'pagehide',()=>{if(this.state.started)this.save.write();},signal);
+    this.on(window,'pagehide',()=>{if(this.state.started)this.save.write();this.telemetry?.flush();},signal);
     window.addEventListener('mousedown',e=>{if(this.transitions.active){e.preventDefault();e.stopImmediatePropagation();}},{signal,capture:true});this.listenerCount++;
   }
   lock(){this.living.audio.activate();try{Promise.resolve(this.living.renderer.domElement.requestPointerLock()).catch(()=>this.showError('Cliquez sur Reprendre pour activer la souris.'));}catch{this.showError('Le verrouillage de la souris est indisponible.');}}
   newGame(confirmed=false){
     const existing=this.save.read();
-    if(!confirmed&&existing){document.querySelector('#new-game-confirm').hidden=false;return;}
+    const replaceReport=(this.pendingPlaytest||this.options?.settings.playtestTelemetry==='ON')&&this.telemetry?.report;
+    if(!confirmed&&(existing||replaceReport)){const confirm=document.querySelector('#new-game-confirm');confirm.querySelector('p').textContent=this.pendingPlaytest||replaceReport?'La nouvelle session remplace la sauvegarde et le rapport local précédents. Exportez votre rapport avant de confirmer.':'Remplacer la sauvegarde existante ?';confirm.hidden=false;return;}
     if(!this.save.clear()&&existing){this.showError('La sauvegarde existante ne peut pas être remplacée.');return;}
-    this.persistence.reset(document.querySelector('#game-mode').value);this.state.started=true;this.state.pause?.();this.refreshMenu?.();this.save.request('new-game');document.querySelector('#new-game-confirm').hidden=true;this.transitions.trigger();this.lock();
+    const playtest=this.pendingPlaytest;this.pendingPlaytest=false;this.telemetry?.end();
+    if(playtest)document.querySelector('#game-mode').value='VIGILANTE';
+    this.persistence.reset(document.querySelector('#game-mode').value);
+    if(playtest)this.options.apply({...this.options.capture(),tutorials:'ON',quality:'AUTO',playtestTelemetry:'ON'});
+    if(this.options?.settings.playtestTelemetry==='ON')this.telemetry?.start(this.options.settings.quality,this.living.gameplay.mode);
+    if(playtest)this.living.content.start('story-1');
+    this.state.started=true;this.state.pause?.();this.refreshMenu?.();this.save.request('new-game');document.querySelector('#new-game-confirm').hidden=true;this.transitions.trigger();this.lock();
   }
-  refreshMenu(){if(!this.actions)return;const paused=this.state.state==='PAUSED';document.querySelector('#enter').textContent=paused?'REPRENDRE':'NOUVELLE PARTIE';document.querySelector('#continue-game').hidden=paused||!this.save.read();document.querySelector('#new-game').hidden=!paused;document.querySelector('#save-game').hidden=!this.state.started;document.querySelector('#return-menu').hidden=!paused;}
+  refreshMenu(){this.playtestUI?.refresh();if(!this.actions)return;const paused=this.state.state==='PAUSED';document.querySelector('#enter').textContent=paused?'REPRENDRE':'NOUVELLE PARTIE';document.querySelector('#continue-game').hidden=paused||!this.save.read();document.querySelector('#new-game').hidden=!paused;document.querySelector('#save-game').hidden=!this.state.started;document.querySelector('#return-menu').hidden=!paused;}
   resetInputs(){const l=this.living,p=this.player;p.resetInput();p.physics.accumulator=0;p.physics.jumpHeld=false;l.accumulator=0;l.gameplay.accumulator=0;l.gameplay.vehicles.physics.accumulator=0;}
   wrap(object,key,after){const original=object[key];object[key]=(...args)=>{const result=original.apply(object,args);after(result,args);return result;};this.cleanups.push(()=>{object[key]=original;});}
   installHooks(){
@@ -98,9 +109,9 @@ export class WorldRuntime {
     if(delta>0){this.weather.update(delta);this.atmosphere.update(delta);}
     this.storm.enabled=this.options.settings.stormEnabled&&!this.options.settings.reduceFlashes;this.storm.update(delta,l.rain.enabled?l.rain.intensity:0,!!l.city.collisionWorld.domain);
     this.background.update(l.performance.profile.art,!!l.city.collisionWorld.domain);
-    return delta;
+    this.playtestDelta=delta;return delta;
   }
-  afterFrame(raw){this.diagnostics.update(raw);if(this.living.performance.adjustAuto(raw))this.living.applyBudgets();}
+  afterFrame(raw){this.playtestObserver?.sample(this.playtestDelta??0,Math.min(Math.max(raw,0),1));this.diagnostics.update(raw);if(this.living.performance.adjustAuto(raw))this.living.applyBudgets();}
   snapshot(){return {...this.streaming.snapshot(),...this.diagnostics.snapshot(),...this.living.content?.snapshot(),...this.profiler.snapshot(),gameVersion:GAME_VERSION,sessionState:this.state.state,saveBytes:this.save.bytes,saveWrites:this.save.writes,wetness:this.weather.wet};}
-  dispose(){this.tutorials.dispose();this.living.content?.dispose();for(const cleanup of this.cleanups.reverse())cleanup();this.player.onAction=this.previousAction;this.silhouettes.dispose();this.background.dispose();this.atmosphere.dispose();this.weather.dispose();this.streaming.dispose();this.transitions.dispose();this.diagnostics.dispose();this.status.remove();this.actions.remove();}
+  dispose(){this.playtestObserver?.dispose();this.playtestUI?.dispose();this.tutorials.dispose();this.living.content?.dispose();for(const cleanup of this.cleanups.reverse())cleanup();this.player.onAction=this.previousAction;this.silhouettes.dispose();this.background.dispose();this.atmosphere.dispose();this.weather.dispose();this.streaming.dispose();this.transitions.dispose();this.diagnostics.dispose();this.status.remove();this.actions.remove();}
 }
