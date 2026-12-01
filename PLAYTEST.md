@@ -1,6 +1,6 @@
-# Playtest humain — V10 / 0.10.0
+# Playtest humain — V10 → V11 / 0.11.0
 
-Cette liste reste **à exécuter par un joueur humain**. Les résultats des scripts sont dans VALIDATION.md ; ils ne cochent pas ces cases à la place d'une personne. Conserver seed 1989 et noter version, profil graphique, résolution, commandes, état de sauvegarde et temps réel.
+Cette liste reste **à exécuter par un joueur humain**. Les sections V10 (campagne, mouvement, combat…) restent valables ; la section **V11 — TROISIÈME PERSONNE ET PERSONNAGES** est à faire en premier. Le déroulé court et l'export du rapport sont dans [PLAYTEST_GUIDE.md](PLAYTEST_GUIDE.md). Les résultats des scripts sont dans VALIDATION.md ; ils ne cochent pas ces cases à la place d'une personne. Conserver seed 1989 et noter version, profil graphique, résolution, commandes, état de sauvegarde et temps réel.
 
 ## Classification et critères de sortie
 
@@ -12,6 +12,39 @@ Chaque problème doit avoir : identifiant, **BLOCKER / MAJOR / MINOR / POLISH**,
 - POLISH : présentation, rythme, cadrage ou son perfectible.
 
 La RC ne doit pas être publiée avec un BLOCKER ouvert. Un rapport automatisé vert est nécessaire, mais ne remplace pas la validation humaine des parcours et du confort.
+
+## V11 — TROISIÈME PERSONNE ET PERSONNAGES
+
+À faire en premier. Lancer **Menu → PLAYTEST**, jouer, puis **Échap → EXPORTER LE RAPPORT**. Une case reste décochée tant qu'une personne n'a pas joué la situation.
+
+**Caméra (THIRD PERSON CAMERA)**
+- [ ] Tourner sur place puis courir : pas d'oscillation persistante.
+- [ ] **C** change d'épaule ; OPTIONS règle distance, hauteur, côté, recentrage.
+- [ ] Longer murs, coins et ruelles : jamais dans un mur, jamais de distance nulle.
+- [ ] Joueur très proche d'un obstacle : le personnage n'occupe pas l'écran.
+- [ ] CAMERA COLLISION désactivée : traversée volontaire possible, sans erreur.
+
+**Animation (CHARACTER ANIMATION)**
+- [ ] Marche, sprint, accroupissement, saut, réception, esquive, échelles.
+- [ ] Pieds qui flottent, glissement important ou pose bloquée : à signaler (limite connue : pas d'IK).
+- [ ] PNJ : civils et ennemis lisibles ; couleurs d'alerte et de scanner conservées.
+
+**Grappin et planage (GRAPPLE / GLIDE CAMERA)**
+- [ ] Corniche → grue → Meridian : traction, sortie, point d'arrivée visible.
+- [ ] Planage depuis un toit puis après le grappin : horizon, pose et destination lisibles.
+
+**Combat (COMBAT VISIBILITY)**
+- [ ] L'adversaire reste visible ; coups, réaction et takedown lisibles ; essayer les deux épaules.
+
+**Intérieurs (INTERIOR CAMERA)**
+- [ ] Petites pièces, escaliers et les quatre souterrains : plafond et murs longés sans traversée.
+
+**Véhicule**
+- [ ] Entrer dans NIGHTRIDER puis sortir : le corps disparaît à bord, réapparaît au bon endroit.
+
+**Accessibilité et rapport**
+- [ ] Refaire une partie des essais avec **CAMERA MOTION = 0** : suivi fonctionnel, sans bob ni secousse.
+- [ ] Rapport exporté ; données personnelles absentes des champs libres.
 
 ## FIRST 10 MINUTES
 
@@ -120,9 +153,12 @@ Pour chacune, noter durée réelle, approche, morts, checkpoints, distance, hés
 | HUMAN-01 | MAJOR | Durée de campagne, confort des routes et onboarding à chronométrer humainement | À tester | Non exécuté |
 | HUMAN-02 | MINOR | Mission 4 : juger le détour vers NIGHTRIDER ; mission 6 : variété des inspections | À tester | Non exécuté |
 | HUMAN-03 | POLISH | Valider le confort de la levée du grappin avant franchissement des corniches | À tester | Non exécuté |
+| HUMAN-04 | MAJOR | V11 : confort de la caméra 3e personne près des obstacles et visée entre deux épaules | À tester | Non exécuté |
+| HUMAN-05 | MINOR | V11 : glissement des pieds et entrée/sortie de NIGHTRIDER (masquage seulement) | À tester | Non exécuté |
 
 Ces lignes représentent des validations encore nécessaires, pas des défauts humains prétendument observés. Ajouter une ligne distincte pour chaque problème réellement reproduit.
 
 | ID | Sévérité | Problème mesuré | État | Retest |
 | --- | --- | --- | --- | --- |
+| PERF-02 | MAJOR | Validation V11 du 1er déc. 2026 : FPS plafonnés à ~32 sur LOW/MEDIUM/HIGH/AUTO en session Chrome pilotée (limite d'environnement, non représentatif). Mesure fiable à refaire sur une session normale. | Ouvert | Voir VALIDATION.md |
 | PERF-01 | MAJOR | Dernière session production : 57,07–57,28 FPS, cible HIGH/AUTO ≥59 non atteinte. V9 et page vide reproduisent la cadence ; cause Chrome/Windows exacte non isolée. | Ouvert pour validation sur cadence de référence stable | Comparatifs et contrôle page vide dans VALIDATION.md |
