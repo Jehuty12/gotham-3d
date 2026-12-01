@@ -1,0 +1,10 @@
+# Normalise les fins de ligne : LF dans le depot, conversion automatique a l'extraction.
+* text=auto
+
+# Fichiers binaires : jamais convertis.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.glb binary
+*.woff2 binary
